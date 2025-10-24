@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Penilaian</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Form Penilaian</h2>
+    <form id="nilaiForm">
+      <label for="namaDepan">Nama Depan</label>
+      <input type="text" id="namaDepan" name="namaDepan" placeholder="Masukkan nama depan" required />
+
+      <label for="namaBelakang">Nama Belakang</label>
+      <input type="text" id="namaBelakang" name="namaBelakang" placeholder="Masukkan nama belakang" required />
+
+      <label for="nilaiAngka">Nilai Angka</label>
+      <input type="number" id="nilaiAngka" name="nilaiAngka" placeholder="Masukkan nilai (0-100)" min="0" max="100" required />
+
+      <button type="submit">Tampilkan Hasil</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('nilaiForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const namaDepan = document.getElementById('namaDepan').value.trim();
+      const namaBelakang = document.getElementById('namaBelakang').value.trim();
+      const nilaiAngka = parseInt(document.getElementById('nilaiAngka').value);
+
+      let nilaiHuruf = "";
+
+      if (nilaiAngka >= 85 && nilaiAngka <= 100) nilaiHuruf = "A";
+      else if (nilaiAngka >= 70) nilaiHuruf = "B";
+      else if (nilaiAngka >= 55) nilaiHuruf = "C";
+      else if (nilaiAngka >= 40) nilaiHuruf = "D";
+      else nilaiHuruf = "E";
+
+      const namaLengkap = `${namaDepan} ${namaBelakang}`;
+      console.log(`Nama Lengkap : ${namaLengkap}`);
+      console.log(`Nilai Angka  : ${nilaiAngka}`);
+      console.log(`Nilai Huruf  : ${nilaiHuruf}`);
+
+      alert(`Nama Lengkap : ${namaLengkap}\nNilai Angka  : ${nilaiAngka}\nNilai Huruf  : ${nilaiHuruf}`);
+    });
+  </script>
+</body>
+</html>
